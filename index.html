@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درايكلين وصفي | بلعما</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        whatsapp: '#25D366',
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(7, 89, 133, 0.85), rgba(7, 89, 133, 0.75)), url('https://images.unsplash.com/photo-1545173168-9f1947eebb8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .whatsapp-float { animation: pulse-green 2s infinite; }
+        
+        .step-card:hover .step-icon { transform: scale(1.1) rotate(5deg); }
+        .step-icon { transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+
+    <!-- ============================================== -->
+    <!-- 1. واجهة الموقع الرئيسية (للزبائن) -->
+    <!-- ============================================== -->
+    <div id="customer-view">
+        
+        <!-- الشريط الإعلاني -->
+        <div id="top-announcement" class="bg-yellow-400 text-brand-900 text-center py-2 px-4 font-bold text-sm hidden relative z-[60]">
+            <span id="announcement-text"></span>
+        </div>
+
+        <!-- الناف بار -->
+        <nav class="bg-white shadow-md sticky top-0 w-full z-50 transition-all duration-300" id="navbar">
+            <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="bg-brand-500 text-white p-2 rounded-full group-hover:bg-brand-600 transition">
+                        <i class="fa-solid fa-shirt text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-brand-800">درايكلين وصفي</span>
+                </a>
+
+                <div class="hidden md:flex gap-6 items-center font-medium text-sm">
+                    <a href="#home" class="hover:text-brand-600 transition">الرئيسية</a>
+                    <a href="#services" class="hover:text-brand-600 transition">خدماتنا</a>
+                    <a href="#tracking" class="text-brand-600 font-bold hover:text-brand-800 transition">تتبع طلبك</a>
+                    <a href="#process" class="hover:text-brand-600 transition">كيف نعمل</a>
+                    <a href="#basket-analyzer" class="hover:text-brand-600 transition">محلل السلة</a>
+                    <a href="#ask-ai" class="text-brand-600 font-bold hover:text-brand-800 transition">✨ المساعد الذكي</a>
+                    <!-- تم تعديل زر تواصل معنا ليصبح نصاً عادياً مثل تتبع طلبك -->
+                    <a href="#contact" class="text-brand-600 font-bold hover:text-brand-800 transition">
+                        <i class="fa-solid fa-phone ml-1"></i>تواصل معنا
+                    </a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-2xl text-brand-800"><i class="fa-solid fa-bars"></i></button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 p-4 absolute w-full shadow-lg overflow-y-auto max-h-screen pb-20">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-brand-600">الرئيسية</a>
+                <a href="#services" class="block py-2 text-gray-700 hover:text-brand-600">خدماتنا</a>
+                <a href="#tracking" class="block py-2 text-brand-600 font-bold">تتبع طلبك</a>
+                <a href="#process" class="block py-2 text-gray-700 hover:text-brand-600">كيف نعمل</a>
+                <a href="#basket-analyzer" class="block py-2 text-gray-700 hover:text-brand-600">محلل السلة</a>
+                <a href="#ask-ai" class="block py-2 text-brand-600 font-bold">✨ المساعد الذكي</a>
+                <a href="#contact" class="block py-2 mt-2 text-brand-600 font-bold">تواصل معنا</a>
+            </div>
+        </nav>
+
+        <!-- الهيرو -->
+        <section id="home" class="hero-bg h-screen flex items-center justify-center text-center px-4 pt-16">
+            <div class="max-w-3xl text-white animate-fade-in-up">
+                <div class="mb-4 inline-block bg-brand-500/20 backdrop-blur-sm border border-brand-400/30 px-4 py-1 rounded-full text-sm font-medium text-brand-50">
+                    ✨ العناية الأفضل بملابسك في بلعما
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">درايكلين وصفي <br> نظافة تدوم</h1>
+                <p class="text-lg md:text-xl text-gray-100 mb-8 max-w-2xl mx-auto">نقدم خدمات غسيل وكوي ودراي كلين وغسيل الحرامات والبرادي بأعلى معايير الجودة.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="tel:0775909049" class="bg-white text-brand-700 px-8 py-4 rounded-full font-bold hover:bg-gray-100 transition shadow-lg text-lg flex items-center justify-center gap-2"><i class="fa-solid fa-phone-flip"></i> اتصل الآن</a>
+                    <a href="#tracking" class="bg-brand-600/30 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full font-bold hover:bg-brand-600/50 transition text-lg">تتبع طلبك</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- الإحصائيات -->
+        <section class="py-10 bg-brand-900 text-white -mt-10 relative z-10 mx-4 md:mx-20 rounded-xl shadow-xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-x divide-x-reverse divide-brand-800">
+                <div>
+                    <i class="fa-solid fa-users text-3xl mb-2 text-brand-400"></i>
+                    <h3 class="text-2xl font-bold">500+</h3>
+                    <p class="text-sm text-brand-200">عميل سعيد</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-shirt text-3xl mb-2 text-brand-400"></i>
+                    <h3 class="text-2xl font-bold">1000+</h3>
+                    <p class="text-sm text-brand-200">قطعة شهرياً</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-star text-3xl mb-2 text-brand-400"></i>
+                    <h3 class="text-2xl font-bold">100%</h3>
+                    <p class="text-sm text-brand-200">ضمان الجودة</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-clock text-3xl mb-2 text-brand-400"></i>
+                    <h3 class="text-2xl font-bold">24/7</h3>
+                    <p class="text-sm text-brand-200">استلام سريع</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- الأخبار -->
+        <section id="news" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-brand-800 mb-4">أخبارنا وفعالياتنا</h2>
+                    <div class="w-20 h-1 bg-brand-500 mx-auto rounded"></div>
+                </div>
+                <div id="news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- المنشورات -->
+                </div>
+            </div>
+        </section>
+
+        <!-- نظام تتبع الطلبات -->
+        <section id="tracking" class="py-20 bg-brand-50 relative overflow-hidden">
+            <div class="absolute -left-20 top-20 w-64 h-64 bg-brand-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+            <div class="absolute -right-20 top-40 w-64 h-64 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+            
+            <div class="container mx-auto px-4 relative z-10 max-w-3xl text-center">
+                <h2 class="text-3xl font-extrabold text-brand-800 mb-4">تتبع حالة غسيلك 🧺</h2>
+                <p class="text-gray-600 mb-8">أدخل رقم الفاتورة لمعرفة حالة طلبك (جاهز، قيد الغسيل، إلخ)</p>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-xl border border-brand-100">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <input type="text" id="orderInput" class="flex-1 px-6 py-4 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 outline-none text-lg text-center" placeholder="رقم الفاتورة (مثال: 101)">
+                        <button onclick="checkOrderStatus()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 px-8 rounded-xl transition shadow-lg transform active:scale-95">
+                            بحث <i class="fa-solid fa-search mr-2"></i>
+                        </button>
+                    </div>
+                    
+                    <div id="orderResult" class="hidden mt-8 p-6 rounded-xl bg-gray-50 border border-gray-200 animate-fade-in-up">
+                        <div class="flex justify-center mb-4">
+                            <div id="statusIcon" class="w-16 h-16 rounded-full flex items-center justify-center text-3xl"></div>
+                        </div>
+                        <h3 id="statusTitle" class="text-xl font-bold mb-2"></h3>
+                        <p id="statusDesc" class="text-gray-600"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- معرض الأعمال (ديناميكي الآن) -->
+        <section id="gallery" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold text-brand-800 mb-4">لمساتنا السحرية ✨</h2>
+                    <p class="text-gray-600">صور توضح جودة عملنا في إزالة البقع والعناية بالأقمشة</p>
+                </div>
+                <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- سيتم تعبئة الصور هنا من الجافاسكريبت -->
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم رحلة ملابسك معنا -->
+        <section id="process" class="py-20 bg-white border-t border-gray-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold text-brand-800 mb-4">رحلة ملابسك معنا</h2>
+                    <p class="text-gray-600">نهتم بأدق التفاصيل لضمان أفضل النتائج</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <!-- الخطوات -->
+                    <div class="step-card text-center relative">
+                        <div class="step-icon w-20 h-20 bg-brand-50 rounded-full flex items-center justify-center text-3xl text-brand-600 mx-auto mb-4 border-4 border-white shadow-lg z-10 relative">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">الاستلام</h3>
+                        <p class="text-gray-500 text-sm">نستلم ملابسك ونقوم بفرزها وتصنيفها حسب نوع القماش.</p>
+                        <div class="hidden md:block absolute top-10 left-[-50%] w-full h-1 bg-gray-100 -z-0"></div>
+                    </div>
+                    <div class="step-card text-center relative">
+                        <div class="step-icon w-20 h-20 bg-brand-50 rounded-full flex items-center justify-center text-3xl text-brand-600 mx-auto mb-4 border-4 border-white shadow-lg z-10 relative">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">المعالجة</h3>
+                        <p class="text-gray-500 text-sm">معالجة البقع المستعصية بمواد خاصة وآمنة قبل الغسيل.</p>
+                    </div>
+                    <div class="step-card text-center relative">
+                        <div class="step-icon w-20 h-20 bg-brand-50 rounded-full flex items-center justify-center text-3xl text-brand-600 mx-auto mb-4 border-4 border-white shadow-lg z-10 relative">
+                            <i class="fa-solid fa-soap"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">الغسيل والتعقيم</h3>
+                        <p class="text-gray-500 text-sm">غسيل بأحدث الأجهزة مع إضافة معطرات ومعقمات عالية الجودة.</p>
+                    </div>
+                    <div class="step-card text-center relative">
+                        <div class="step-icon w-20 h-20 bg-brand-50 rounded-full flex items-center justify-center text-3xl text-brand-600 mx-auto mb-4 border-4 border-white shadow-lg z-10 relative">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">الكي والتسليم</h3>
+                        <p class="text-gray-500 text-sm">كي بالبخار وتغليف احترافي لتستلم ملابسك كالجديدة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الخدمات -->
+        <section id="services" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold text-brand-800 mb-4">خدماتنا المميزة</h2>
+                    <div class="w-20 h-1 bg-brand-500 mx-auto rounded"></div>
+                </div>
+                
+                <!-- نصيحة اليوم -->
+                <div class="bg-brand-50 border border-brand-200 rounded-xl p-6 mb-12 text-center max-w-2xl mx-auto shadow-sm">
+                    <h3 class="font-bold text-brand-800 mb-2"><i class="fa-solid fa-lightbulb text-yellow-400 ml-2"></i> هل تعلم؟</h3>
+                    <p id="dailyTipText" class="text-gray-700 italic mb-4">اضغط على الزر للحصول على نصيحة ذهبية للعناية بملابسك.</p>
+                    <button onclick="getDailyTip()" id="tipBtn" class="bg-white text-brand-600 border border-brand-200 px-4 py-2 rounded-lg font-bold hover:bg-brand-100 transition shadow-sm text-sm">
+                        💡 أعطني نصيحة جديدة
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-xl transition duration-300">
+                        <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center text-3xl mb-6 mx-auto"><i class="fa-solid fa-shirt"></i></div>
+                        <h3 class="text-xl font-bold mb-3">غسيل وكوي</h3>
+                        <p class="text-gray-500">غسيل وكي احترافي لجميع أنواع الملابس باستخدام أحدث الأجهزة.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-xl transition duration-300">
+                        <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-3xl mb-6 mx-auto"><i class="fa-solid fa-vest-patches"></i></div>
+                        <h3 class="text-xl font-bold mb-3">دراي كلين</h3>
+                        <p class="text-gray-500">عناية فائقة بالبدلات الرسمية وفساتين السهرة والأقمشة الحساسة.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-xl transition duration-300">
+                        <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center text-3xl mb-6 mx-auto"><i class="fa-solid fa-rug"></i></div>
+                        <h3 class="text-xl font-bold mb-3">بطانيات وبرادي</h3>
+                        <p class="text-gray-500">تجهيزات خاصة لغسيل وتعقيم الأحجام الكبيرة من الحرامات والستائر.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- محلل سلة الغسيل -->
+        <section id="basket-analyzer" class="py-20 bg-white">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-extrabold text-brand-800 mb-4">محلل سلة الغسيل الذكي 🧺</h2>
+                    <p class="text-gray-600">اكتب قائمة الملابس الموجودة في سلتك، وسنخبرك بأفضل طريقة لفرزها والوقت المتوقع لإنجازها.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                        <label class="block text-gray-700 font-bold mb-2">ماذا يوجد في سلتك اليوم؟</label>
+                        <textarea id="basketInput" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none resize-none mb-4" placeholder="مثال: 3 قمصان بيضاء، بنطلون جينز، فستان حرير، بطانية صوف..."></textarea>
+                        <button onclick="analyzeBasket()" id="basketBtn" class="w-full bg-brand-800 text-white font-bold py-3 rounded-lg hover:bg-brand-900 transition shadow-lg flex items-center justify-center gap-2">
+                            <span>حلل السلة</span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-yellow-400"></i>
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-brand-100 min-h-[300px] relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-400 to-brand-600"></div>
+                        <h3 class="font-bold text-xl text-brand-800 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-list text-brand-500"></i> تقرير الخبير:
+                        </h3>
+                        <div id="basketOutput" class="text-gray-600 space-y-4">
+                            <p class="text-sm italic text-gray-400">النتيجة ستظهر هنا بعد التحليل...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- مترجم رموز الملابس -->
+        <section id="label-decoder" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <div class="flex flex-col md:flex-row items-center gap-8 bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="w-full md:w-1/2">
+                        <h2 class="text-2xl font-extrabold text-brand-800 mb-2">مترجم رموز الملابس 🏷️</h2>
+                        <p class="text-gray-600 mb-6">احترت في معنى الرمز الموجود على ملابسك؟ (مثلث، دائرة، حرف P...). اكتب وصفاً للرمز وسنخبرك بمعناه.</p>
+                        
+                        <div class="space-y-4">
+                            <input type="text" id="labelInput" class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-brand-500 outline-none" placeholder="مثال: مثلث عليه علامة اكس">
+                            <button onclick="explainLabel()" id="labelBtn" class="w-full bg-brand-600 text-white font-bold py-3 rounded-lg hover:bg-brand-700 transition">
+                                فسر الرمز <i class="fa-solid fa-magnifying-glass mr-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 bg-brand-50 rounded-xl p-6 min-h-[200px] flex items-center justify-center text-center">
+                        <div id="labelOutput" class="text-gray-700">
+                            <i class="fa-solid fa-tags text-4xl text-brand-200 mb-2"></i>
+                            <p>النتيجة ستظهر هنا...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- آراء العملاء -->
+        <section id="testimonials" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold text-brand-800 mb-4">قالوا عنا</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex text-yellow-400 mb-2">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">"خدمة ممتازة وسريعة، والتعامل راقي جداً. الملابس رجعت جديدة!"</p>
+                        <p class="font-bold text-brand-800">- محمد الخوالدة</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex text-yellow-400 mb-2">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">"أفضل دراي كلين في بلعما، غسلت عندهم السجاد والنتيجة مبهرة."</p>
+                        <p class="font-bold text-brand-800">- أبو عمر</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex text-yellow-400 mb-2">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">"سرعة في الإنجاز ودقة في المواعيد، شكراً لكم."</p>
+                        <p class="font-bold text-brand-800">- سامر العلي</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- المساعد الذكي -->
+        <section id="ask-ai" class="py-20 bg-gradient-to-b from-brand-50 to-white">
+            <div class="container mx-auto px-4 max-w-3xl text-center">
+                <div class="bg-white border border-brand-200 rounded-full px-4 py-1 mb-4 inline-block text-brand-600 text-sm font-bold">✨ مدعوم بالذكاء الاصطناعي</div>
+                <h2 class="text-3xl font-extrabold text-brand-800 mb-4">اسأل خبراء درايكلين وصفي</h2>
+                <div class="bg-white p-8 rounded-2xl shadow-xl border border-brand-100 mt-8">
+                    <textarea id="aiInput" rows="3" class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-brand-500 outline-none resize-none" placeholder="مثال: كيف أزيل بقعة حبر؟"></textarea>
+                    <button onclick="askGemini()" id="aiBtn" class="w-full mt-4 bg-gradient-to-r from-brand-600 to-brand-500 text-white font-bold py-3 rounded-xl hover:shadow-lg transition">احصل على النصيحة <i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                    <div id="aiOutputContainer" class="hidden mt-6 bg-brand-50 border border-brand-100 rounded-xl p-6 text-right">
+                        <h4 class="font-bold text-brand-800 mb-2">نصيحة الخبير:</h4>
+                        <p id="aiOutput" class="text-gray-700 leading-relaxed whitespace-pre-line"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- من نحن -->
+        <section id="about" class="py-20 bg-white text-center">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-extrabold text-brand-800 mb-6">من نحن</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">نحن في "درايكلين وصفي" نسعى لتقديم تجربة فريدة في عالم العناية بالملابس في منطقة بلعما.</p>
+            </div>
+        </section>
+
+        <!-- تواصل معنا -->
+        <section id="contact" class="py-20 bg-brand-800 text-center text-white relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
+                <i class="fa-solid fa-phone absolute -top-10 -right-10 text-9xl"></i>
+                <i class="fa-solid fa-location-dot absolute -bottom-10 -left-10 text-9xl"></i>
+            </div>
+
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-4">تواصل معنا</h2>
+                    <p class="text-brand-100 text-lg">نحن هنا لخدمتكم، لا تترددوا في الاتصال بنا</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    
+                    <!-- كرت أرقام الهاتف -->
+                    <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 hover:bg-white/20 transition shadow-lg">
+                        <div class="w-16 h-16 bg-brand-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-6 shadow-lg shadow-brand-500/50">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-6 border-b border-white/10 pb-4">أرقام التواصل</h3>
+                        <div class="space-y-6">
+                            <div class="group">
+                                <p class="text-brand-200 text-sm mb-1">للتواصل مع همام</p>
+                                <a href="tel:0775909049" class="text-2xl font-bold dir-ltr block hover:text-brand-300 transition group-hover:scale-105 duration-300">0775909049</a>
+                            </div>
+                            <div class="group">
+                                <p class="text-brand-200 text-sm mb-1">للتواصل مع عيسى</p>
+                                <a href="tel:0772202822" class="text-2xl font-bold dir-ltr block hover:text-brand-300 transition group-hover:scale-105 duration-300">0772202822</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- كرت الموقع -->
+                    <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 hover:bg-white/20 transition shadow-lg flex flex-col justify-center">
+                        <div class="w-16 h-16 bg-brand-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-6 shadow-lg shadow-brand-500/50">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">موقعنا</h3>
+                        <p class="text-xl font-medium leading-relaxed">
+                            بلعما <br>
+                            <span class="text-brand-200 text-lg">قرب الدوار</span>
+                        </p>
+                        <a href="https://maps.app.goo.gl/R9Lj2UKKnVEUREf89" target="_blank" class="mt-6 text-sm text-brand-300 hover:text-white underline">عرض على الخريطة <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i></a>
+                    </div>
+
+                    <!-- كرت السوشيال ميديا -->
+                    <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 hover:bg-white/20 transition shadow-lg flex flex-col justify-center">
+                        <div class="w-16 h-16 bg-brand-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-6 shadow-lg shadow-brand-500/50">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">تابعنا</h3>
+                        <p class="text-brand-200 text-sm mb-4">لمعرفة أحدث العروض والأخبار</p>
+                        <a href="https://www.facebook.com/profile.php?id=100072619312795" target="_blank" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition shadow-lg transform hover:-translate-y-1">
+                            صفحتنا على فيسبوك
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <a href="https://wa.me/962775909049" class="fixed bottom-6 right-6 z-40 whatsapp-float bg-whatsapp text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition" target="_blank"><i class="fa-brands fa-whatsapp text-4xl"></i></a>
+
+        <footer class="bg-gray-900 text-gray-400 py-8 border-t border-gray-800 text-center">
+            <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-center md:text-right">
+                    <p class="text-sm">جميع الحقوق محفوظة &copy; 2024 درايكلين وصفي</p>
+                    <p class="text-xs mt-2 text-gray-500">تم تطوير الموقع بواسطة <span class="text-brand-500 font-bold">معاذ الخوالدة</span> 💻 | <a href="tel:0772536229" class="hover:text-brand-400">0772536229</a></p>
+                </div>
+                <button onclick="switchToAdmin()" class="text-xs text-gray-700 hover:text-gray-500 transition"><i class="fa-solid fa-lock ml-1"></i> بوابة الإدارة</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 2. واجهة الإدارة (Admin Portal) -->
+    <!-- ============================================== -->
+    <div id="admin-view" class="hidden min-h-screen bg-gray-100">
+        <!-- شاشة تسجيل الدخول -->
+        <div id="admin-login-screen" class="min-h-screen flex items-center justify-center p-4">
+            <div class="bg-white p-10 rounded-2xl shadow-2xl w-full max-w-md text-center">
+                <div class="w-20 h-20 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">بوابة إدارة النظام</h2>
+                <p class="text-gray-500 mb-8">يرجى تسجيل الدخول للمتابعة</p>
+                
+                <div class="space-y-4 text-right">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">معرف المدير</label>
+                        <input type="text" id="adminId" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition" placeholder="المعرف الخاص">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">كلمة المرور</label>
+                        <input type="password" id="adminPass" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition" placeholder="••••••••">
+                    </div>
+                    <button onclick="attemptLogin()" class="w-full bg-brand-800 text-white font-bold py-3 rounded-lg hover:bg-brand-900 transition shadow-lg">دخول آمن <i class="fa-solid fa-arrow-left mr-2"></i></button>
+                    <p id="loginError" class="text-red-500 text-sm text-center hidden mt-2"><i class="fa-solid fa-circle-exclamation"></i> البيانات غير صحيحة</p>
+                </div>
+                <button onclick="switchToCustomer()" class="mt-6 text-sm text-gray-500 hover:text-brand-600 underline">العودة للموقع الرئيسي</button>
+            </div>
+        </div>
+
+        <!-- لوحة التحكم (Dashboard) -->
+        <div id="admin-dashboard" class="hidden min-h-screen flex flex-col">
+            <header class="bg-brand-900 text-white shadow-lg">
+                <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-gauge-high text-2xl text-brand-400"></i>
+                        <h1 class="text-xl font-bold">لوحة التحكم - وصفي</h1>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-brand-200 text-sm hidden md:inline">مرحباً، المدير العام</span>
+                        <button onclick="logout()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm transition"><i class="fa-solid fa-power-off ml-1"></i> خروج</button>
+                        <button onclick="switchToCustomer()" class="bg-brand-700 hover:bg-brand-600 text-white px-4 py-2 rounded text-sm transition"><i class="fa-solid fa-globe ml-1"></i> عرض الموقع</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-grow container mx-auto px-6 py-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- بطاقة 1: إدارة الطلبات -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200 md:col-span-2">
+                        <div class="bg-blue-50 p-4 border-b border-blue-100 flex justify-between items-center">
+                            <h3 class="font-bold text-blue-800"><i class="fa-solid fa-clipboard-list ml-2"></i> إدارة الطلبات</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                                <input type="text" id="adminOrderNum" class="px-4 py-2 border rounded" placeholder="رقم الفاتورة">
+                                <input type="text" id="adminOrderName" class="px-4 py-2 border rounded" placeholder="اسم الزبون">
+                                <select id="adminOrderStatus" class="px-4 py-2 border rounded">
+                                    <option value="قيد الغسيل">قيد الغسيل</option>
+                                    <option value="قيد الكوي">قيد الكوي</option>
+                                    <option value="جاهز للاستلام">جاهز للاستلام</option>
+                                    <option value="تم التسليم">تم التسليم</option>
+                                </select>
+                                <button onclick="saveOrderDash()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">إضافة / تحديث</button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm text-right">
+                                    <thead class="bg-gray-50 text-gray-600">
+                                        <tr>
+                                            <th class="px-4 py-3">رقم الفاتورة</th>
+                                            <th class="px-4 py-3">الاسم</th>
+                                            <th class="px-4 py-3">الحالة</th>
+                                            <th class="px-4 py-3">إجراء</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-orders-list" class="divide-y divide-gray-100">
+                                        <!-- سيتم تعبئة الطلبات هنا -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 2: الشريط الإعلاني -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+                        <div class="bg-yellow-50 p-4 border-b border-yellow-100 flex justify-between items-center">
+                            <h3 class="font-bold text-yellow-800"><i class="fa-solid fa-bullhorn ml-2"></i> الشريط الإعلاني</h3>
+                        </div>
+                        <div class="p-6">
+                            <input type="text" id="dashAnnouncementInput" class="w-full px-4 py-2 border rounded mb-4" placeholder="نص الإعلان...">
+                            <div class="flex gap-2">
+                                <button onclick="saveAnnouncementDash()" class="bg-brand-600 text-white px-4 py-2 rounded hover:bg-brand-700">حفظ</button>
+                                <button onclick="clearAnnouncementDash()" class="text-red-500 px-4 py-2 text-sm hover:underline">إخفاء</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 3: إضافة خبر جديد -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+                        <div class="bg-brand-50 p-4 border-b border-brand-100">
+                            <h3 class="font-bold text-brand-800"><i class="fa-solid fa-pen-to-square ml-2"></i> نشر خبر جديد</h3>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <input type="text" id="dashPostTitle" class="w-full px-4 py-2 border rounded" placeholder="العنوان">
+                            <div class="relative">
+                                <textarea id="dashPostContent" class="w-full px-4 py-2 border rounded h-24 resize-none" placeholder="التفاصيل..."></textarea>
+                                <button onclick="generateAdminPostAI()" id="adminAiBtn" class="absolute bottom-2 left-2 bg-purple-600 text-white text-xs px-2 py-1 rounded hover:bg-purple-700">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> ذكاء اصطناعي
+                                </button>
+                            </div>
+                            <button onclick="savePostDash()" class="w-full bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">نشر</button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 4: إدارة المعرض (جديد) -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+                        <div class="bg-purple-50 p-4 border-b border-purple-100 flex justify-between items-center">
+                            <h3 class="font-bold text-purple-800"><i class="fa-solid fa-images ml-2"></i> إدارة لمساتنا السحرية</h3>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <input type="text" id="galleryImgUrl" class="w-full px-4 py-2 border rounded" placeholder="رابط الصورة (URL)">
+                            <input type="text" id="galleryTitle" class="w-full px-4 py-2 border rounded" placeholder="العنوان (مثلاً: سجاد تركي)">
+                            <input type="text" id="galleryBadge" class="w-full px-4 py-2 border rounded" placeholder="الشارة (مثلاً: قبل/بعد)">
+                            <button onclick="saveGalleryItem()" class="w-full bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">إضافة للمعرض</button>
+                            
+                            <div id="admin-gallery-list" class="mt-4 space-y-2 max-h-40 overflow-y-auto">
+                                <!-- قائمة الصور -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- سكربتات التفاعل -->
+    <script>
+        const ADMIN_ID = "2150502071"; 
+        const ADMIN_PASS = "0000";
+        const apiKey = ""; 
+
+        // بيانات افتراضية للمعرض
+        const defaultGallery = [
+            {
+                url: "https://images.unsplash.com/photo-1584618298493-4245244a9580?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                title: "غسيل سجاد احترافي",
+                badge: "بعد التنظيف"
+            },
+            {
+                url: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                title: "إزالة أصعب البقع",
+                badge: "نتيجة مبهرة"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAnnouncement();
+            loadPostsCustomer();
+            loadOrdersDash();
+            loadGalleryCustomer(); // تحميل المعرض للزبائن
+            loadGalleryDash(); // تحميل المعرض للإدارة
+            if(localStorage.getItem('wasfi_admin_token') === 'logged_in') { /* يمكن التوجيه هنا */ }
+        });
+
+        // --- وظائف التبديل والدخول ---
+        function switchToAdmin() {
+            document.getElementById('customer-view').classList.add('hidden');
+            document.getElementById('admin-view').classList.remove('hidden');
+            if (localStorage.getItem('wasfi_admin_token') === 'logged_in') showDashboard();
+            else {
+                document.getElementById('admin-login-screen').classList.remove('hidden');
+                document.getElementById('admin-dashboard').classList.add('hidden');
+            }
+        }
+        function switchToCustomer() {
+            document.getElementById('admin-view').classList.add('hidden');
+            document.getElementById('customer-view').classList.remove('hidden');
+            loadAnnouncement(); loadPostsCustomer(); loadGalleryCustomer();
+        }
+        function showDashboard() {
+            document.getElementById('admin-login-screen').classList.add('hidden');
+            document.getElementById('admin-dashboard').classList.remove('hidden');
+            loadDashboardData();
+        }
+        function attemptLogin() {
+            const id = document.getElementById('adminId').value;
+            const pass = document.getElementById('adminPass').value;
+            if (id === ADMIN_ID && pass === ADMIN_PASS) {
+                localStorage.setItem('wasfi_admin_token', 'logged_in');
+                document.getElementById('loginError').classList.add('hidden');
+                showDashboard();
+            } else document.getElementById('loginError').classList.remove('hidden');
+        }
+        function logout() {
+            localStorage.removeItem('wasfi_admin_token');
+            document.getElementById('adminId').value = '';
+            document.getElementById('adminPass').value = '';
+            switchToAdmin();
+        }
+
+        // --- وظائف لوحة التحكم ---
+        function loadDashboardData() {
+            document.getElementById('dashAnnouncementInput').value = localStorage.getItem('wasfi_announcement') || "";
+            loadOrdersDash();
+            loadGalleryDash();
+        }
+        function saveAnnouncementDash() {
+            localStorage.setItem('wasfi_announcement', document.getElementById('dashAnnouncementInput').value);
+            alert('تم الحفظ');
+        }
+        function clearAnnouncementDash() {
+            localStorage.removeItem('wasfi_announcement');
+            document.getElementById('dashAnnouncementInput').value = "";
+            alert('تم الحذف');
+        }
+        function savePostDash() {
+            const title = document.getElementById('dashPostTitle').value;
+            const content = document.getElementById('dashPostContent').value;
+            if (!title || !content) { alert('تعبئة الحقول مطلوبة'); return; }
+            const posts = JSON.parse(localStorage.getItem('wasfi_posts') || "[]");
+            posts.unshift({ title, content, date: new Date().toLocaleDateString('ar-JO') });
+            localStorage.setItem('wasfi_posts', JSON.stringify(posts));
+            document.getElementById('dashPostTitle').value = "";
+            document.getElementById('dashPostContent').value = "";
+            alert('تم النشر');
+        }
+
+        // --- إدارة الطلبات ---
+        function loadOrdersDash() {
+            const orders = JSON.parse(localStorage.getItem('wasfi_orders') || "[]");
+            const list = document.getElementById('admin-orders-list');
+            list.innerHTML = orders.length === 0 ? '<tr><td colspan="4" class="text-center py-4 text-gray-500">لا توجد طلبات</td></tr>' : 
+            orders.map((o, i) => `
+                <tr>
+                    <td class="px-4 py-3 font-bold text-gray-800">${o.id}</td>
+                    <td class="px-4 py-3 text-gray-600">${o.name}</td>
+                    <td class="px-4 py-3"><span class="px-2 py-1 rounded text-xs ${getStatusColor(o.status)}">${o.status}</span></td>
+                    <td class="px-4 py-3"><button onclick="deleteOrderDash(${i})" class="text-red-500 hover:text-red-700"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+            `).join('');
+        }
+        function saveOrderDash() {
+            const id = document.getElementById('adminOrderNum').value;
+            const name = document.getElementById('adminOrderName').value;
+            const status = document.getElementById('adminOrderStatus').value;
+            if(!id) { alert('رقم الفاتورة مطلوب'); return; }
+            
+            const orders = JSON.parse(localStorage.getItem('wasfi_orders') || "[]");
+            const existingIndex = orders.findIndex(o => o.id === id);
+            
+            if(existingIndex >= 0) { orders[existingIndex] = { id, name, status }; }
+            else { orders.push({ id, name, status }); }
+            
+            localStorage.setItem('wasfi_orders', JSON.stringify(orders));
+            loadOrdersDash();
+            document.getElementById('adminOrderNum').value = '';
+            document.getElementById('adminOrderName').value = '';
+        }
+        function deleteOrderDash(index) {
+            if(confirm('حذف الطلب؟')) {
+                const orders = JSON.parse(localStorage.getItem('wasfi_orders') || "[]");
+                orders.splice(index, 1);
+                localStorage.setItem('wasfi_orders', JSON.stringify(orders));
+                loadOrdersDash();
+            }
+        }
+        function getStatusColor(status) {
+            if(status === 'قيد الغسيل') return 'bg-blue-100 text-blue-800';
+            if(status === 'قيد الكوي') return 'bg-yellow-100 text-yellow-800';
+            if(status === 'جاهز للاستلام') return 'bg-green-100 text-green-800';
+            return 'bg-gray-100 text-gray-800';
+        }
+
+        // --- إدارة المعرض (الجديد) ---
+        function loadGalleryCustomer() {
+            const gallery = JSON.parse(localStorage.getItem('wasfi_gallery')) || defaultGallery;
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = gallery.map(item => `
+                <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer">
+                    <img src="${item.url}" alt="${item.title}" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <span class="text-white font-bold text-xl border border-white px-4 py-2 rounded">${item.title}</span>
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-brand-600 text-white text-xs px-2 py-1 rounded">${item.badge}</div>
+                </div>
+            `).join('');
+        }
+
+        function loadGalleryDash() {
+            const gallery = JSON.parse(localStorage.getItem('wasfi_gallery')) || defaultGallery;
+            const list = document.getElementById('admin-gallery-list');
+            list.innerHTML = gallery.map((item, index) => `
+                <div class="flex justify-between items-center bg-gray-50 p-2 rounded border border-gray-100 text-sm">
+                    <span class="truncate w-32">${item.title}</span>
+                    <button onclick="deleteGalleryItem(${index})" class="text-red-500 hover:text-red-700">حذف</button>
+                </div>
+            `).join('');
+        }
+
+        function saveGalleryItem() {
+            const url = document.getElementById('galleryImgUrl').value;
+            const title = document.getElementById('galleryTitle').value;
+            const badge = document.getElementById('galleryBadge').value;
+
+            if(!url || !title) { alert('الرابط والعنوان مطلوبان'); return; }
+
+            const gallery = JSON.parse(localStorage.getItem('wasfi_gallery')) || defaultGallery;
+            gallery.unshift({ url, title, badge: badge || 'جديد' });
+            localStorage.setItem('wasfi_gallery', JSON.stringify(gallery));
+            
+            loadGalleryDash();
+            document.getElementById('galleryImgUrl').value = '';
+            document.getElementById('galleryTitle').value = '';
+            document.getElementById('galleryBadge').value = '';
+            alert('تمت الإضافة للمعرض');
+        }
+
+        function deleteGalleryItem(index) {
+            if(confirm('حذف هذه الصورة؟')) {
+                const gallery = JSON.parse(localStorage.getItem('wasfi_gallery')) || defaultGallery;
+                gallery.splice(index, 1);
+                localStorage.setItem('wasfi_gallery', JSON.stringify(gallery));
+                loadGalleryDash();
+            }
+        }
+
+        // --- وظائف الزبائن ---
+        function loadAnnouncement() {
+            const text = localStorage.getItem('wasfi_announcement');
+            const bar = document.getElementById('top-announcement');
+            if (text) {
+                document.getElementById('announcement-text').innerText = text;
+                bar.classList.remove('hidden');
+            } else bar.classList.add('hidden');
+        }
+        function loadPostsCustomer() {
+            const posts = JSON.parse(localStorage.getItem('wasfi_posts') || "[]");
+            const grid = document.getElementById('news-grid');
+            if (posts.length === 0) grid.innerHTML = '<div class="col-span-3 text-center text-gray-500 py-10">لا أخبار حالياً</div>';
+            else grid.innerHTML = posts.map(p => `
+                <div class="bg-white rounded-xl shadow p-6 border border-gray-100">
+                    <div class="text-xs text-gray-400 mb-2">${p.date}</div>
+                    <h3 class="font-bold text-lg mb-2">${p.title}</h3>
+                    <p class="text-gray-600 text-sm whitespace-pre-line">${p.content}</p>
+                </div>
+            `).join('');
+        }
+        function checkOrderStatus() {
+            const id = document.getElementById('orderInput').value;
+            if(!id) return;
+            const orders = JSON.parse(localStorage.getItem('wasfi_orders') || "[]");
+            const order = orders.find(o => o.id === id);
+            const resDiv = document.getElementById('orderResult');
+            const icon = document.getElementById('statusIcon');
+            const title = document.getElementById('statusTitle');
+            const desc = document.getElementById('statusDesc');
+            
+            resDiv.classList.remove('hidden');
+            if(order) {
+                let iconClass = 'bg-blue-100 text-blue-600';
+                let iconCode = '<i class="fa-solid fa-spinner fa-spin"></i>';
+                
+                if(order.status === 'جاهز للاستلام') { iconClass='bg-green-100 text-green-600'; iconCode='<i class="fa-solid fa-check"></i>'; }
+                if(order.status === 'قيد الكوي') { iconClass='bg-yellow-100 text-yellow-600'; iconCode='<i class="fa-solid fa-fire-burner"></i>'; }
+                
+                icon.className = `w-16 h-16 rounded-full flex items-center justify-center text-3xl mx-auto ${iconClass}`;
+                icon.innerHTML = iconCode;
+                title.innerText = `حالة الطلب: ${order.status}`;
+                desc.innerText = `مرحباً ${order.name || 'عزيزي العميل'}، طلبك رقم ${id} ${order.status} حالياً.`;
+            } else {
+                icon.className = 'w-16 h-16 rounded-full flex items-center justify-center text-3xl mx-auto bg-red-100 text-red-600';
+                icon.innerHTML = '<i class="fa-solid fa-times"></i>';
+                title.innerText = 'غير موجود';
+                desc.innerText = 'رقم الفاتورة غير صحيح، يرجى التأكد والمحاولة مرة أخرى.';
+            }
+        }
+
+        // --- الذكاء الاصطناعي (Gemini) ---
+        async function askGemini() {
+            const input = document.getElementById('aiInput');
+            const output = document.getElementById('aiOutputContainer');
+            const txt = document.getElementById('aiOutput');
+            const btn = document.getElementById('aiBtn');
+            const q = input.value.trim();
+            if(!q) return alert('اكتب سؤالاً');
+            
+            btn.innerHTML = '...'; btn.disabled = true;
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({contents: [{parts: [{text: `خبير درايكلين أردني يجيب: ${q}`}]}]})
+                });
+                const d = await res.json();
+                txt.innerText = d.candidates[0].content.parts[0].text;
+                output.classList.remove('hidden');
+            } catch(e) { alert('خطأ'); }
+            finally { btn.innerHTML = 'احصل على النصيحة'; btn.disabled = false; }
+        }
+
+        async function getDailyTip() {
+            const txt = document.getElementById('dailyTipText');
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({contents: [{parts: [{text: "نصيحة قصيرة جداً عن غسيل الملابس بالعربية"}]}]})
+                });
+                const d = await res.json();
+                txt.innerText = d.candidates[0].content.parts[0].text;
+            } catch(e) { txt.innerText = "اغسل الأبيض لوحده!"; }
+        }
+        
+        async function analyzeBasket() {
+            const input = document.getElementById('basketInput');
+            const output = document.getElementById('basketOutput');
+            const btn = document.getElementById('basketBtn');
+            const val = input.value.trim();
+            if(!val) return alert('اكتب المحتويات');
+            
+            btn.innerHTML = '...'; btn.disabled = true;
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({contents: [{parts: [{text: `حلل سلة الغسيل هذه وانصح بالفرز والوقت: ${val}`}]}]})
+                });
+                const d = await res.json();
+                output.innerHTML = `<p>${d.candidates[0].content.parts[0].text}</p>`;
+            } catch(e) { alert('خطأ'); }
+            finally { btn.innerHTML = 'حلل السلة'; btn.disabled = false; }
+        }
+
+        async function generateAdminPostAI() {
+             const title = document.getElementById('dashPostTitle').value;
+             const area = document.getElementById('dashPostContent');
+             if(!title) return alert('العنوان مطلوب');
+             try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({contents: [{parts: [{text: `اكتب إعلان لمغسلة بعنوان: ${title}`}]}]})
+                });
+                const d = await res.json();
+                area.value = d.candidates[0].content.parts[0].text;
+            } catch(e) { alert('خطأ'); }
+        }
+        
+        async function explainLabel() {
+            const inputField = document.getElementById('labelInput');
+            const outputDiv = document.getElementById('labelOutput');
+            const btn = document.getElementById('labelBtn');
+            const originalBtnText = btn.innerHTML;
+            const description = inputField.value.trim();
+
+            if (!description) { alert('يرجى كتابة وصف الرمز أولاً'); return; }
+
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحليل...';
+            btn.disabled = true;
+
+            const prompt = `أنت خبير دراي كلين. المستخدم سيصف لك رمز غسيل أو نص موجود على ملصق الملابس. 
+            المطلوب:
+            1. اشرح معنى الرمز ببساطة باللغة العربية.
+            2. هل يمكن غسله في المنزل أم يجب إرساله للدراي كلين؟
+            3. إذا كان يحتاج دراي كلين، انصحهم بزيارة "درايكلين وصفي".
+            وصف المستخدم: "${description}"`;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                const data = await response.json();
+                outputDiv.innerHTML = `<p class="font-bold text-brand-800 mb-2">النتيجة:</p><p>${data.candidates[0].content.parts[0].text.replace(/\n/g, '<br>')}</p>`;
+            } catch (error) { 
+                outputDiv.innerHTML = '<p class="text-red-500">عذراً، لم أستطع تفسير الرمز. حاول مرة أخرى.</p>';
+            } 
+            finally { btn.innerHTML = originalBtnText; btn.disabled = false; }
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
